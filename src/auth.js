@@ -4,9 +4,12 @@ const store = require('./store');
 function login(req, res) {
   const { username, password } = req.body || {};
   const user = store.get().users[username];
+  if (user && user.locked) return res.status(423).json({ error: 'Account locked after 3 failed attempts' });
   if (!user || user.password !== password) {
+    if (user && ++user.failed >= 3) user.locked = true;
     return res.status(401).json({ error: 'Invalid username or password' });
   }
+  user.failed = 0;
   const token = crypto.randomBytes(16).toString('hex');
   store.get().sessions[token] = username;
   res.json({ token, name: user.name, username });
