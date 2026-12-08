@@ -13,3 +13,14 @@ document.getElementById('logout').addEventListener('click', async () => {
   sessionStorage.clear(); location.href = 'index.html';
 });
 loadBalance();
+
+document.getElementById('transfer-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('transfer-msg');
+  const res = await fetch('/api/transfer', { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ to: document.getElementById('recipient').value, amount: document.getElementById('amount').value }) });
+  const d = await res.json();
+  msg.className = res.ok ? 'success' : 'error';
+  msg.textContent = res.ok ? 'Transfer successful' : d.error;
+  if (res.ok) loadBalance();
+});

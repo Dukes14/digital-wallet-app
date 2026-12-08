@@ -2,6 +2,7 @@ const express = require('express');
 const path = require('path');
 const store = require('./store');
 const auth = require('./auth');
+const { transfer } = require('./transfer');
 
 const app = express();
 app.use(express.json());
@@ -13,6 +14,8 @@ app.get('/api/balance', auth.requireAuth, (req, res) => {
   const u = store.get().users[req.username];
   res.json({ username: req.username, name: u.name, balance: u.balance });
 });
+
+app.post('/api/transfer', auth.requireAuth, transfer);
 
 // Test support endpoint (not for production)
 app.post('/api/test/reset', (req, res) => { store.reset(); res.json({ ok: true }); });

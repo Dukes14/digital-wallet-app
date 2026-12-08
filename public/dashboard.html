@@ -3,5 +3,13 @@
 <h1>Digital Wallet</h1>
 <p>Welcome, <strong id="welcome" data-testid="welcome"></strong> <button id="logout" data-testid="logout-button">Logout</button></p>
 <div class="card"><h2>Balance</h2><p id="balance" data-testid="balance"></p></div>
+<div class="card"><h2>Transfer money</h2>
+  <form id="transfer-form">
+    <label>Recipient<br><input id="recipient" data-testid="recipient" autocomplete="off"></label><br>
+    <label>Amount<br><input id="amount" data-testid="amount" autocomplete="off"></label><br>
+    <button type="submit" data-testid="transfer-button">Send</button>
+  </form>
+  <p id="transfer-msg" data-testid="transfer-msg" role="status"></p>
+</div>
 <script src="dashboard.js"></script>
 </body></html>
