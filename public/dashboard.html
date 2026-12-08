@@ -7,12 +7,13 @@
   <form id="transfer-form">
     <label>Recipient<br><input id="recipient" data-testid="recipient" autocomplete="off"></label><br>
     <label>Amount<br><input id="amount" data-testid="amount" autocomplete="off"></label><br>
+    <label>Memo (optional)<br><input id="memo" data-testid="memo" maxlength="100" autocomplete="off"></label><br>
     <button type="submit" data-testid="transfer-button">Send</button>
   </form>
   <p id="transfer-msg" data-testid="transfer-msg" role="status"></p>
 </div>
 <div class="card"><h2>Transaction history</h2>
-  <table data-testid="history-table"><thead><tr><th>#</th><th>From</th><th>To</th><th>Amount</th></tr></thead><tbody id="history-body"></tbody></table>
+  <table data-testid="history-table"><thead><tr><th>#</th><th>From</th><th>To</th><th>Amount</th><th>Memo</th></tr></thead><tbody id="history-body"></tbody></table>
 </div>
 <script src="dashboard.js"></script>
 </body></html>

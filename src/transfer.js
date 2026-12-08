@@ -2,7 +2,7 @@ const store = require('./store');
 const DAILY_LIMIT = 5000;
 
 function transfer(req, res) {
-  const { to, amount } = req.body || {};
+  const { to, amount, memo } = req.body || {};
   const s = store.get();
   const from = s.users[req.username];
   const dest = s.users[to];
@@ -17,7 +17,8 @@ function transfer(req, res) {
   if (amt > from.balance) return res.status(400).json({ error: 'Insufficient funds' });
   from.balance -= amt;
   dest.balance += amt;
-  const tx = { id: s.transactions.length + 1, from: req.username, to, amount: amt, date: new Date().toISOString() };
+  if (memo && String(memo).length > 100) return res.status(400).json({ error: 'Memo must be 100 characters or fewer' });
+  const tx = { id: s.transactions.length + 1, from: req.username, to, amount: amt, memo: memo ? String(memo) : '', date: new Date().toISOString() };
   s.transactions.push(tx);
   res.json({ ok: true, balance: from.balance, transaction: tx });
 }
