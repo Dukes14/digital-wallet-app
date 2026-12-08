@@ -1,0 +1,9 @@
+{
+  "name": "digital-wallet-app",
+  "version": "1.0.0",
+  "description": "Sample Digital Wallet web app used as the system under test for the QE harnesses",
+  "main": "src/server.js",
+  "scripts": { "start": "node src/server.js", "test": "node --test" },
+  "dependencies": { "express": "^4.19.2" },
+  "license": "MIT"
+}
