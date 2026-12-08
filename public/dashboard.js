@@ -24,3 +24,12 @@ document.getElementById('transfer-form').addEventListener('submit', async (e) =>
   msg.textContent = res.ok ? 'Transfer successful' : d.error;
   if (res.ok) loadBalance();
 });
+
+async function loadHistory() {
+  const res = await fetch('/api/transactions', { headers: auth });
+  const d = await res.json();
+  document.getElementById('history-body').innerHTML = d.transactions.map(t =>
+    `<tr data-testid="history-row"><td>${t.id}</td><td>${t.from}</td><td>${t.to}</td><td>$${t.amount.toFixed(2)}</td></tr>`).join('');
+}
+loadHistory();
+document.getElementById('transfer-form').addEventListener('submit', () => setTimeout(loadHistory, 300));
