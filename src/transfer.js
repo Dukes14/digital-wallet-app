@@ -9,6 +9,7 @@ function transfer(req, res) {
   if (!dest) return res.status(404).json({ error: 'Recipient not found' });
   const amt = Number(amount);
   if (Number.isNaN(amt)) return res.status(400).json({ error: 'Amount must be a number' });
+  if (amt <= 0) return res.status(400).json({ error: 'Amount must be greater than zero' });
   if (amt > from.balance) return res.status(400).json({ error: 'Insufficient funds' });
   from.balance -= amt;
   dest.balance += amt;
