@@ -22,7 +22,7 @@ document.getElementById('transfer-form').addEventListener('submit', async (e) =>
   const d = await res.json();
   msg.className = res.ok ? 'success' : 'error';
   msg.textContent = res.ok ? 'Transfer successful' : d.error;
-  if (res.ok) loadBalance();
+  if (res.ok) { await loadBalance(); await loadHistory(); }
 });
 
 async function loadHistory() {
@@ -32,4 +32,3 @@ async function loadHistory() {
     `<tr data-testid="history-row"><td>${t.id}</td><td>${t.from}</td><td>${t.to}</td><td>$${t.amount.toFixed(2)}</td></tr>`).join('');
 }
 loadHistory();
-document.getElementById('transfer-form').addEventListener('submit', () => setTimeout(loadHistory, 300));
