@@ -18,7 +18,7 @@ document.getElementById('transfer-form').addEventListener('submit', async (e) =>
   e.preventDefault();
   const msg = document.getElementById('transfer-msg');
   const res = await fetch('/api/transfer', { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ to: document.getElementById('recipient').value, amount: document.getElementById('amount').value }) });
+    body: JSON.stringify({ to: document.getElementById('recipient').value, amount: document.getElementById('amount').value, memo: document.getElementById('memo').value }) });
   const d = await res.json();
   msg.className = res.ok ? 'success' : 'error';
   msg.textContent = res.ok ? 'Transfer successful' : d.error;
@@ -29,7 +29,7 @@ async function loadHistory() {
   const res = await fetch('/api/transactions', { headers: auth });
   const d = await res.json();
   document.getElementById('history-body').innerHTML = d.transactions.map(t =>
-    `<tr data-testid="history-row"><td>${t.id}</td><td>${t.from}</td><td>${t.to}</td><td>$${t.amount.toFixed(2)}</td></tr>`).join('');
+    `<tr data-testid="history-row"><td>${t.id}</td><td>${t.from}</td><td>${t.to}</td><td>$${t.amount.toFixed(2)}</td><td>${(t.memo || '').replace(/</g, '&lt;')}</td></tr>`).join('');
 }
 loadHistory();
 document.getElementById('transfer-form').addEventListener('submit', () => setTimeout(loadHistory, 300));
