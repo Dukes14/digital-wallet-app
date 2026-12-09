@@ -1,13 +1,155 @@
-# Digital Wallet (sample app)
+# qta-ws-defect-reengineering
+> From a JIRA defect ID to hot spots, RCA, fix analysis, regression tests and recommendations.
+> Workspace bundling the **qta-qe-defect-reengineering-harness** harness.
 
-System under test for the QE harnesses (testgen, Selenium-to-Playwright migration, defect re-engineering).
+## Open in your editor
 
-## Run
+This package works with both editors out of the box:
+
+- **Claude Code** — open this folder; the slash commands below activate automatically.
+- **VS Code + GitHub Copilot** — same workflow (uses `.github/prompts/`).
+
+## Run the full pipeline
+
 ```
-npm install
-npm start        # http://localhost:3000
+/qta-qe-defect-reengineering-harness
 ```
-Users: alice / Password1!, bob / Password2!, carol / Password3!. `POST /api/test/reset` restores seed data.
 
-## Features
-Login, logout, balance, transfer between users, transaction history, account lock after 3 failed logins.
+This invokes the master orchestrator and walks every configured phase in order, pausing for human review between major handoffs.
+
+## Run a single phase
+
+| Phase | Slash command | Tasks inside |
+|---|---|---|
+| Define | `/qta-qe-defect-reengineering-harness-define` | `/qta_fetch_defect_task`, `/qta_collect_related_tickets_task` |
+| Plan | `/qta-qe-defect-reengineering-harness-plan` | `/qta_hotspot_analysis_task`, `/qta_rca_analysis_task`, `/qta_fix_analysis_task` |
+| Build | `/qta-qe-defect-reengineering-harness-build` | `/qta_insight_pack_task`, `/qta_regression_tests_task`, `/qta_recommendations_task` |
+| Verify | `/qta-qe-defect-reengineering-harness-verify` | `/qta_defect_ai_review_task` |
+| Publish | `/qta-qe-defect-reengineering-harness-publish` | `/qta_publish_rca_and_tests_task` |
+| Learn | `/qta-qe-defect-reengineering-harness-learn` | `/qta_defect_learn_task` |
+
+## Tasks reference
+
+### Define
+
+#### `/qta_fetch_defect_task`
+
+**Persona**: `qta_defect_analyst_agent`
+
+Read the defect with links and PR links.
+
+#### `/qta_collect_related_tickets_task`
+
+**Persona**: `qta_defect_analyst_agent`
+
+Collect related closed defects.
+
+### Plan
+
+#### `/qta_hotspot_analysis_task`
+
+**Persona**: `qta_hotspot_analyst_agent`
+
+Rank hot spots (runs in parallel with the next two tasks).
+
+#### `/qta_rca_analysis_task`
+
+**Persona**: `qta_rca_agent`
+
+Rank possible root causes from similar closed tickets.
+
+#### `/qta_fix_analysis_task`
+
+**Persona**: `qta_pr_analyst_agent`
+
+Explain the fix from the linked pull requests.
+
+### Build
+
+#### `/qta_insight_pack_task`
+
+**Persona**: `qta_reengineering_advisor_agent`
+
+Merge the three analyses into one insight pack.
+
+#### `/qta_regression_tests_task`
+
+**Persona**: `qta_test_designer_agent`
+
+Generate regression tests from the fix and classify against existing tests.
+
+#### `/qta_recommendations_task`
+
+**Persona**: `qta_reengineering_advisor_agent`
+
+Write re-engineering recommendations.
+
+### Verify
+
+#### `/qta_defect_ai_review_task`
+
+**Persona**: `qta_test_reviewer_agent`
+
+Review the regression tests and the analysis for quality.
+
+### Publish
+
+#### `/qta_publish_rca_and_tests_task`
+
+**Persona**: `qta_jira_publisher_agent`
+
+Write the RCA note, labels and tests to JIRA after approval.
+
+### Learn
+
+#### `/qta_defect_learn_task`
+
+**Persona**: `qta_defect_analyst_agent`
+
+Update defect knowledge and hand tests to Harness 1 automation.
+
+## Personas
+
+This package loads 8 specialist personas:
+
+- **qta_rca_agent** — Ranks possible root causes from similar closed tickets.
+- **qta_hotspot_analyst_agent** — Finds and ranks hot spots by components and modules.
+- **qta_pr_analyst_agent** — Reads the pull requests linked to a defect and explains the fix.
+- **qta_defect_analyst_agent** — Reads a defect and collects related closed tickets.
+- **qta_reengineering_advisor_agent** — Builds the insight pack and re-engineering recommendations.
+- **qta_test_designer_agent** — Designs new tests, classifies existing tests and builds the review pack.
+- **qta_test_reviewer_agent** — Independent reviewer that scores a test pack against a rubric. Never edits tests.
+- **qta_jira_publisher_agent** — Writes approved tests and notes to JIRA. The only agent allowed to write.
+
+## SDLC dashboard
+
+After each phase completes, the dashboard at `docs/sdlc/qta-ws-defect-reengineering-dashboard/index.html` updates with the phase's output. Open it in your browser to follow progress through a clickable stepper.
+
+
+## Auto-sync to git
+
+Each phase orchestrator commits and pushes to `main` after it finishes — see the recipe inside any `.claude/commands/qta-qe-defect-reengineering-harness-<phase>.md` file. Rules:
+
+- Target branch is always `main` — never `--force`, never `--no-verify`.
+- On rebase conflict, the orchestrator aborts and surfaces the conflict to you.
+- If the remote isn't reachable (offline / auth issue), the local commit is kept and you're told to push manually.
+
+## Pre-flight check (run once after cloning)
+
+```bash
+bash scripts/check-git-setup.sh
+```
+
+Verifies five things before any phase runs:
+1. You're inside a git repo
+2. `origin` remote points at the workspace's git URL
+3. You're on the `main` branch
+4. Working tree is clean
+5. `git push --dry-run origin main` works (credentials are configured)
+
+Catch setup problems early instead of after burning agent time on a phase that will fail to push.
+
+
+---
+
+Generated by **Harness Builder** · Infosys Topaz Fabric.
